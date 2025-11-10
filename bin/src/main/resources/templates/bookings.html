@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="EN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System - Bookings</title>
+    <link rel="stylesheet" type="text/css" href="../static/style.css">
+</head>
+<body>
+<header class="navigation">
+    <h1>Hotel Management System</h1>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="customer.html">Customer</a></li>
+        <li><a href="services.html">Services</a></li>
+    </ul>
+</header>
+<main>
+
+
+    <section class="hide-section" id="add-booking" style="display: none">
+        <h2>Add Booking</h2>
+        <form action="#" method="post">
+
+            <label for="customerName">Customer Name:</label>
+            <input type="text" id="customerName" name="customerName" required>
+
+            <label for="customerID">Customer ID:</label>
+            <input type="number" id="customerID" name="customerID" required>
+
+            </select>
+
+            <label for="roomID">Room:</label>
+            <input type="number" id="roomID" name="roomID" required>
+
+            </select>
+
+            <label for="startDate">Start Date:</label>
+            <input type="date" id="startDate" name="startDate" required>
+
+            <label for="endDate">End Date:</label>
+            <input type="date" id="endDate" name="endDate" required>
+
+            <button type="submit">Add Booking</button>
+        </form>
+    </section>
+    <button class="show-add" id="show-add-customer">Add Booking</button>
+
+    <section id="services-list">
+        <h2>List of Services</h2>
+
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2024 Hotel Management System</p>
+</footer>
+
+<script src="../static/javascript/script.js"></script>
+
+</body>
+</html>

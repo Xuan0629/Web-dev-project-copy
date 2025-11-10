@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System - Bookings</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <script type="text/javascript" th:src="@{/javascript/script.js}"></script>
+</head>
+<body>
+<header class="navigation">
+    <h1>Hotel Management System</h1>
+    <ul>
+        <li><a href="index.html" th:href="@{/}">Home</a></li>
+        <li><a href="customers.html" th:href="@{/customers}">Customers</a></li>
+        <li><a href="rooms.html" th:href="@{/rooms}">Rooms</a></li>
+        <li><a href="services.html" th:href="@{/services}">Services</a></li>
+    </ul>
+</header>
+<main>
+    <div class="show-add" id="show-add-service">
+        <a th:href="@{/bookings}">List of Booking</a>
+    </div>
+    <section id="add-booking">
+        <h2>Add Booking</h2>
+        <form th:action="@{/bookings}" th:object="${booking}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+            <label for="customerName">Customer Name:</label>
+            <select id="customerName" th:field="*{customer}" required>
+                <option value="">Select a customer</option>
+                <option th:each="customer : ${customers}"
+                        th:value="${customer.id}"
+                        th:text="${customer.firstName + ' ' + customer.lastName}">
+                </option>
+            </select>
+
+            <label for="roomNumber">Room:</label>
+            <select id="roomNumber" th:field="*{room}" required>
+                <option value="">Select a room</option>
+                <option th:each="room : ${rooms}"
+                        th:value="${room.id}"
+                        th:text="${room.number}"></option>
+            </select>
+
+            <label for="checkInDate">Start Date:</label>
+            <input type="date" id="checkInDate" name="checkInDate" th:value="*{checkInDate}" required>
+
+            <div th:if="${#fields.hasErrors('checkInDate')}" class="validation-error">
+                <p th:each="err : ${#fields.errors('checkInDate')}" th:text="${err}"></p>
+            </div>
+
+            <label for="checkOutDate">End Date:</label>
+            <input type="date" id="checkOutDate" name="checkOutDate" th:value="*{checkOutDate}" required>
+
+            <div th:if="${#fields.hasErrors('checkOutDate')}" class="validation-error">
+                <p th:each="err : ${#fields.errors('checkOutDate')}" th:text="${err}"></p>
+            </div>
+            <button type="submit">Save</button>
+        </form>
+    </section>
+</main>
+<footer>
+    <p>&copy; 2024 Hotel Management System</p>
+</footer>
+
+</body>
+</html>

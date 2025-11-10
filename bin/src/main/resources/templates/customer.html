@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="EN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Hotel Management System - Customers</title>
+    <link rel="stylesheet" type="text/css" href="../static/style.css"/>
+</head>
+<body>
+<header class="navigation">
+    <h1>Hotel Management System</h1>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="bookings.html">Bookings</a></li>
+        <li><a href="services.html">Services</a></li>
+    </ul>
+</header>
+
+<main>
+    <section class="hide-section" id="add-customer" style="display: none">
+        <h2>Add Customer</h2>
+        <form action="#" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required/>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required/>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required/>
+
+            <button type="submit">Add Customer</button>
+        </form>
+    </section>
+    <button class="show-add" id="show-add-customer">Add Customer</button>
+    <section id="customer-list">
+        <h2>List of Customers</h2>
+
+    </section>
+
+
+</main>
+
+<footer>
+    <p>&copy; 2024 Hotel Management System</p>
+</footer>
+<script src="../static/javascript/script.js"></script>
+</body>
+</html>
